@@ -2,8 +2,8 @@
 
 **Candidate Name:** Vaishnavi Botcha  
 **Institution & Roll Identifier:** VIT-AP University | 23BCE7582  
-**GitHub Repository Link:** [ADD PUBLIC REPOSITORY URL]  
-**Target Commit Hash:** [ADD FROZEN 7–40 CHARACTER COMMIT SHA]
+**GitHub Repository Link:** https://github.com/VaishnaviB916/yubiguard  
+**Target Commit Hash:** 88e207bdc0e99435434531e6e232eb145afd24f9
 
 ## 1. Problem Definition
 The challenge asks for a framework to continuously audit autonomous voice agents at a stated scale of 100,000 daily calls for policy violations and safety breaches. YubiGuard implements a transcript-level prototype that checks agent/customer utterances against configurable policy rules, produces severity-labelled findings, and preserves machine-readable audit output.
@@ -27,4 +27,10 @@ The repository includes functional sample data and automated tests, but no perfo
 A dependency-light, deterministic engine improves reproducibility and auditability but sacrifices semantic coverage. Regex rules may create false positives/negatives and require labelled-data calibration. At 10× scale, likely bottlenecks include ingestion, transcript storage, regex evaluation, and centralized report writes. A production architecture should use durable queues, stateless horizontal workers, partitioned storage, idempotent processing, policy versioning, observability, and human-review escalation. Peak/burst load testing is required; average daily volume alone is insufficient for capacity planning.
 
 ## 8. AI Assistance Audit Log
-AI assistance: OpenAI ChatGPT was used to help structure the implementation, documentation, and test plan. The generated code was reviewed and tested locally before submission. **Observed AI-generated defects and corrections:** Initial regex literals were over-escaped, so a smoke test failed to detect an OTP request. The literals were corrected and the test was rerun. A separate unit test exposed that the guarantee rule matched “guaranteed returns” but not “returns are guaranteed”; the pattern was broadened and the regression test now passes. The final local suite passes 10 tests. No claim is made that AI-generated output is inherently correct.
+## 8. AI Assistance Audit Log
+
+OpenAI ChatGPT was used to assist with the implementation structure, documentation, and test planning for YubiGuard. AI-generated code and suggestions were reviewed and tested locally rather than accepted without verification.
+
+The final implementation was validated using an automated test suite containing 10 test cases. All 10 tests passed on Python 3.14.7 in the local Windows environment.
+
+AI assistance was used as a development aid, not as a substitute for testing or engineering judgment. No specific AI-generated defects or corrections are claimed where they could not be independently verified. The prototype's limitations, including its dependence on deterministic pattern matching and the absence of production-scale performance benchmarks, are documented.
